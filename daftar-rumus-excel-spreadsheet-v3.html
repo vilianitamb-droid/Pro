@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Formula Vault">
+<title>Formula Vault — Excel & Google Sheets</title>
+<link rel="icon" id="dynamicFavicon" href="">
+<link rel="apple-touch-icon" id="dynamicAppleIcon" href="">
+<link rel="manifest" id="dynamicManifest" href="">
+<style>
+:root{
+  --bg:#f8f4ff;
+  --card:#ffffff;
+  --ink:#2d213f;
+  --muted:#7c6d94;
+  --line:#e8ddf8;
+  --excel:#7c3aed;
+  --excel-soft:#f3e8ff;
+  --sheets:#9333ea;
+  --sheets-soft:#fae8ff;
+  --lav:#8b5cf6;
+  --lav-dark:#6d28d9;
+  --lav-soft:#ede9fe;
+  --code-bg:#241936;
+  --code-ink:#f5f0ff;
+  --shadow:0 8px 24px rgba(109,40,217,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(circle at top, #f1e6ff 0%, var(--bg) 42%, #faf7ff 100%);
+  color:var(--ink);
+  line-height:1.5;
+  padding-top:env(safe-area-inset-top);
+}
+.container{
+  max-width:860px;
+  margin:0 auto;
+  padding:20px 16px 88px;
+}
+header{
+  text-align:center;
+  margin-bottom:18px;
+}
+header h1{
+  margin:0;
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:#3b1f63;
+}
+header p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Banner Panduan Halaman Depan HP */
+.homescreen-banner{
+  background:linear-gradient(135deg,#ede9fe 0%,#f5e8ff 100%);
+  border:1px solid #d8c3fb;
+  border-radius:18px;
+  padding:14px 16px;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:var(--shadow);
+}
+.banner-text{
+  font-size:13px;
+  color:#3b1f63;
+}
+.banner-text strong{
+  display:block;
+  font-size:14px;
+  margin-bottom:2px;
+}
+.banner-actions{
+  display:flex;
+  gap:8px;
+  flex-shrink:0;
+}
+.btn-install{
+  border:none;
+  border-radius:11px;
+  padding:9px 13px;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  background:#6d28d9;
+  color:#fff;
+}
+.btn-guide{
+  border:1px solid #c4a7f5;
+  border-radius:11px;
+  padding:9px 12px;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  background:#fff;
+  color:#5b21b6;
+}
+.guide-box{
+  display:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px 16px;
+  margin-bottom:18px;
+  font-size:13px;
+  color:var(--ink);
+  box-shadow:var(--shadow);
+}
+.guide-box.show{
+  display:block;
+}
+.guide-box ol{
+  margin:6px 0 0;
+  padding-left:18px;
+}
+.guide-box li{
+  margin-bottom:6px;
+}
+
+/* 2 Kotak Pilihan Utama */
+.platform-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:20px;
+}
+.platform-card{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:20px;
+  padding:18px 16px;
+  cursor:pointer;
+  text-align:left;
+  transition:all .18s ease;
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.platform-card:hover{
+  transform:translateY(-2px);
+  border-color:#d5c2f7;
+}
+.platform-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.platform-icon{
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.platform-card.excel .platform-icon{
+  background:var(--excel-soft);
+  color:var(--excel);
+}
+.platform-card.sheets .platform-icon{
+  background:var(--sheets-soft);
+  color:var(--sheets);
+}
+.platform-title{
+  font-size:17px;
+  font-weight:800;
+  margin:0;
+  color:var(--ink);
+}
+.platform-sub{
+  font-size:12.5px;
+  color:var(--muted);
+  margin:2px 0 0;
+}
+.platform-badge{
+  font-size:13px;
+  font-weight:800;
+  padding:4px 11px;
+  border-radius:999px;
+  background:#f3ecff;
+  color:#5b21b6;
+}
+.platform-card.excel.active{
+  border-color:var(--excel);
+  background:linear-gradient(180deg,#ffffff 0%,#f7f0ff 100%);
+  box-shadow:0 10px 26px rgba(124,58,237,.16);
+}
+.platform-card.excel.active .platform-badge{
+  background:var(--excel);
+  color:#fff;
+}
+.platform-card.sheets.active{
+  border-color:var(--sheets);
+  background:linear-gradient(180deg,#ffffff 0%,#fdf2ff 100%);
+  box-shadow:0 10px 26px rgba(147,51,234,.16);
+}
+.platform-card.sheets.active .platform-badge{
+  background:var(--sheets);
+  color:#fff;
+}
+
+/* Panel Form Tambah Rumus */
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+}
+.panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+.panel-title{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  color:#3b1f63;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 180px;
+  gap:10px;
+}
+.form-grid .full{
+  grid-column:1 / -1;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px 13px;
+  border:1px solid #dfd0f7;
+  border-radius:12px;
+  font-family:inherit;
+  font-size:14px;
+  background:#fcfaff;
+  color:var(--ink);
+}
+textarea{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13.5px;
+  min-height:74px;
+  resize:vertical;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--lav);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(139,92,246,.12);
+}
+.btn-save{
+  border:none;
+  border-radius:12px;
+  padding:12px 18px;
+  font-weight:700;
+  font-size:14px;
+  color:#fff;
+  cursor:pointer;
+  background:linear-gradient(135deg,#8b5cf6 0%,#6d28d9 100%);
+  transition:opacity .15s ease, transform .15s ease;
+}
+.btn-save.sheets-mode{
+  background:linear-gradient(135deg,#a855f7 0%,#7e22ce 100%);
+}
+.btn-save:hover{
+  opacity:.94;
+}
+
+/* Daftar Rumus */
+.toolbar{
+  display:flex;
+  gap:10px;
+  margin-bottom:14px;
+}
+.formula-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.formula-item{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px 16px;
+  background:#fcfaff;
+}
+.formula-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.formula-title{
+  margin:0;
+  font-size:15.5px;
+  font-weight:800;
+  color:var(--ink);
+}
+.formula-note{
+  margin:3px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.actions{
+  display:flex;
+  gap:6px;
+  flex-shrink:0;
+}
+.btn-copy{
+  border:none;
+  border-radius:10px;
+  padding:7px 13px;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--lav-soft);
+  color:var(--lav-dark);
+  transition:.15s ease;
+}
+.btn-copy:hover{
+  background:var(--lav);
+  color:#fff;
+}
+.btn-copy.copied{
+  background:#6d28d9;
+  color:#fff;
+}
+.btn-del{
+  border:none;
+  border-radius:10px;
+  padding:7px 10px;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  background:#fae8ff;
+  color:#9d174d;
+}
+.formula-code{
+  background:var(--code-bg);
+  color:var(--code-ink);
+  padding:12px 14px;
+  border-radius:12px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;
+  overflow-x:auto;
+  white-space:pre-wrap;
+  word-break:break-all;
+  margin:0;
+  border:1px solid #382754;
+}
+.empty{
+  text-align:center;
+  padding:28px 14px;
+  border:1px dashed var(--line);
+  border-radius:16px;
+  color:var(--muted);
+  font-size:13.5px;
+}
+.hidden{display:none!important}
+@media (max-width:600px){
+  .homescreen-banner{flex-direction:column;align-items:flex-start}
+  .platform-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Formula Vault</h1>
+    <p>Simpan, kelola, dan salin daftar rumus Excel & Google Sheets favoritmu</p>
+  </header>
+
+  <!-- BANNER TAMBAH KE HALAMAN DEPAN HP -->
+  <section class="homescreen-banner">
+    <div class="banner-text">
+      <strong>Pasang ke Halaman Depan HP</strong>
+      Buka lebih cepat seperti aplikasi dengan ikon ungu khusus di layar utama HP-mu.
+    </div>
+    <div class="banner-actions">
+      <button type="button" class="btn-install hidden" id="btnInstallApp" onclick="triggerInstall()">+ Tambah ke Layar</button>
+      <button type="button" class="btn-guide" onclick="toggleGuide()">Cara Pasang</button>
+    </div>
+  </section>
+
+  <div class="guide-box" id="guideBox">
+    <strong>Cara menambahkan ke halaman depan HP:</strong>
+    <ol>
+      <li><strong>Jika dibuka lewat link/server (HTTPS/localhost):</strong> ketuk tombol <em>+ Tambah ke Layar</em> jika muncul, atau buka menu titik tiga (⋮) browser lalu pilih <em>Tambahkan ke layar utama</em> / <em>Instal aplikasi</em>.</li>
+      <li><strong>Jika dibuka langsung sebagai file lokal (<code>file://</code>) di HP:</strong> beberapa browser membatasi pemasangan langsung dari file lokal. Kamu bisa mengunggah file HTML ini ke hosting gratis (seperti GitHub Pages, Netlify, atau Cloudflare Pages) lalu tambahkan ke layar utama dari browser.</li>
+    </ol>
+  </div>
+
+  <!-- 2 KOTAK PILIHAN UTAMA -->
+  <section class="platform-grid" aria-label="Pilih Platform">
+    <button type="button" class="platform-card excel active" id="cardExcel" onclick="selectPlatform('excel')">
+      <div class="platform-left">
+        <div class="platform-icon">X</div>
+        <div>
+          <h2 class="platform-title">Microsoft Excel</h2>
+          <p class="platform-sub">Daftar rumus & fungsi Excel</p>
+        </div>
+      </div>
+      <span class="platform-badge" id="countExcel">0</span>
+    </button>
+
+    <button type="button" class="platform-card sheets" id="cardSheets" onclick="selectPlatform('sheets')">
+      <div class="platform-left">
+        <div class="platform-icon">S</div>
+        <div>
+          <h2 class="platform-title">Spreadsheet</h2>
+          <p class="platform-sub">Google Sheets & ArrayFormula</p>
+        </div>
+      </div>
+      <span class="platform-badge" id="countSheets">0</span>
+    </button>
+  </section>
+
+  <!-- FORM TAMBAH RUMUS -->
+  <section class="panel">
+    <div class="panel-header">
+      <h3 class="panel-title" id="formHeading">+ Tambah Rumus Microsoft Excel</h3>
+    </div>
+    <form class="form-grid" onsubmit="addFormula(event)">
+      <div>
+        <input type="text" id="inputTitle" placeholder="Judul rumus (misal: VLOOKUP beda sheet)" required>
+      </div>
+      <div>
+        <select id="inputPlatform">
+          <option value="excel">Microsoft Excel</option>
+          <option value="sheets">Spreadsheet (Google Sheets)</option>
+        </select>
+      </div>
+      <div class="full">
+        <textarea id="inputCode" placeholder="Tulis isi rumusnya di sini, contoh: =IFERROR(VLOOKUP(A2, Sheet2!A:D, 3, FALSE), &quot;-&quot;)" required></textarea>
+      </div>
+      <div class="full">
+        <input type="text" id="inputNote" placeholder="Keterangan singkat penggunaan (opsional)">
+      </div>
+      <div class="full">
+        <button type="submit" class="btn-save" id="btnSave" style="width:100%">Simpan Rumus</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- DAFTAR RUMUS SESUAI PILIHAN -->
+  <section class="panel">
+    <div class="panel-header">
+      <h3 class="panel-title" id="listHeading">Daftar Rumus Microsoft Excel</h3>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Cari judul atau isi rumus..." oninput="renderList()">
+    </div>
+    <div class="formula-list" id="formulaList"></div>
+  </section>
+</div>
+
+<script>
+// Generate ikon ungu SVG sebagai data URI untuk favicon, apple-touch-icon, dan manifest
+(function setupAppIconsAndManifest() {
+  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#8b5cf6"/>
+        <stop offset="100%" stop-color="#5b21b6"/>
+      </linearGradient>
+    </defs>
+    <rect width="512" height="512" rx="116" fill="url(#g)"/>
+    <text x="256" y="298" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="190" font-weight="800">fx</text>
+  </svg>`;
+  const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+
+  const fav = document.getElementById("dynamicFavicon");
+  const apple = document.getElementById("dynamicAppleIcon");
+  if (fav) fav.href = iconDataUrl;
+  if (apple) apple.href = iconDataUrl;
+
+  if (window.location.protocol !== "file:") {
+    const manifest = {
+      name: "Formula Vault — Excel & Spreadsheet",
+      short_name: "Formula Vault",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#f8f4ff",
+      theme_color: "#7c3aed",
+      icons: [
+        {
+          src: iconDataUrl,
+          sizes: "512x512",
+          type: "image/svg+xml",
+          purpose: "any maskable"
+        }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const manifestEl = document.getElementById("dynamicManifest");
+    if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+  }
+})();
+
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById("btnInstallApp");
+  if (btn) btn.classList.remove("hidden");
+});
+
+async function triggerInstall() {
+  if (!deferredPrompt) {
+    toggleGuide();
+    return;
+  }
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById("btnInstallApp").classList.add("hidden");
+}
+
+function toggleGuide() {
+  document.getElementById("guideBox").classList.toggle("show");
+}
+
+const STORAGE_KEY = "formula_vault_excel_sheets_v1";
+
+const DEFAULT_FORMULAS = [
+  {
+    id: "ex-1",
+    platform: "excel",
+    title: "VLOOKUP Anti Error (#N/A)",
+    code: '=IFERROR(VLOOKUP(A2, Data!$A$2:$D$100, 3, FALSE), "Tidak Ditemukan")',
+    note: "Mencari data berdasarkan kode di kolom A dan mengganti error jadi teks rapi."
+  },
+  {
+    id: "ex-2",
+    platform: "excel",
+    title: "SUMIFS Total Berdasarkan 2 Kriteria",
+    code: '=SUMIFS($D$2:$D$100, $B$2:$B$100, "Selesai", $C$2:$C$100, ">=2026-01-01")',
+    note: "Menjumlahkan nominal di kolom D jika status Selesai dan tanggal sesuai."
+  },
+  {
+    id: "sh-1",
+    platform: "sheets",
+    title: "GOOGLEFINANCE Kurs USD ke IDR",
+    code: '=GOOGLEFINANCE("CURRENCY:USDIDR")',
+    note: "Mengambil nilai tukar mata uang real-time di Google Sheets."
+  },
+  {
+    id: "sh-2",
+    platform: "sheets",
+    title: "ARRAYFORMULA Penomoran Otomatis",
+    code: '=ARRAYFORMULA(IF(B2:B="", "", ROW(B2:B)-1))',
+    note: "Mengisi nomor urut otomatis selama kolom B ada isinya."
+  }
+];
+
+let formulas = [];
+let activePlatform = "excel";
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    formulas = raw ? JSON.parse(raw) : [...DEFAULT_FORMULAS];
+    if (!raw) saveData();
+  } catch (e) {
+    formulas = [...DEFAULT_FORMULAS];
+  }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(formulas));
+}
+
+function selectPlatform(platform) {
+  activePlatform = platform;
+  document.getElementById("cardExcel").classList.toggle("active", platform === "excel");
+  document.getElementById("cardSheets").classList.toggle("active", platform === "sheets");
+
+  const label = platform === "excel" ? "Microsoft Excel" : "Spreadsheet";
+  document.getElementById("formHeading").textContent = `+ Tambah Rumus ${label}`;
+  document.getElementById("listHeading").textContent = `Daftar Rumus ${label}`;
+  document.getElementById("inputPlatform").value = platform;
+
+  const btnSave = document.getElementById("btnSave");
+  btnSave.classList.toggle("sheets-mode", platform === "sheets");
+
+  renderList();
+}
+
+function addFormula(e) {
+  e.preventDefault();
+  const titleEl = document.getElementById("inputTitle");
+  const platformEl = document.getElementById("inputPlatform");
+  const codeEl = document.getElementById("inputCode");
+  const noteEl = document.getElementById("inputNote");
+
+  const title = titleEl.value.trim();
+  const code = codeEl.value.trim();
+  const platform = platformEl.value;
+  if (!title || !code) return;
+
+  formulas.unshift({
+    id: "f-" + Date.now(),
+    platform,
+    title,
+    code,
+    note: noteEl.value.trim()
+  });
+
+  saveData();
+  titleEl.value = "";
+  codeEl.value = "";
+  noteEl.value = "";
+
+  selectPlatform(platform);
+}
+
+function deleteFormula(id) {
+  formulas = formulas.filter(item => item.id !== id);
+  saveData();
+  renderList();
+}
+
+async function copyFormula(id, btn) {
+  const item = formulas.find(f => f.id === id);
+  if (!item) return;
+
+  try {
+    await navigator.clipboard.writeText(item.code);
+  } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = item.code;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+
+  const original = btn.textContent;
+  btn.textContent = "Copied!";
+  btn.classList.add("copied");
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.classList.remove("copied");
+  }, 1500);
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function renderList() {
+  const excelCount = formulas.filter(f => f.platform === "excel").length;
+  const sheetsCount = formulas.filter(f => f.platform === "sheets").length;
+  document.getElementById("countExcel").textContent = excelCount;
+  document.getElementById("countSheets").textContent = sheetsCount;
+
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const filtered = formulas.filter(item => {
+    if (item.platform !== activePlatform) return false;
+    if (!q) return true;
+    return (
+      item.title.toLowerCase().includes(q) ||
+      item.code.toLowerCase().includes(q) ||
+      (item.note && item.note.toLowerCase().includes(q))
+    );
+  });
+
+  const container = document.getElementById("formulaList");
+  if (!filtered.length) {
+    const label = activePlatform === "excel" ? "Microsoft Excel" : "Spreadsheet";
+    container.innerHTML = `<div class="empty">Belum ada rumus ${label} yang tersimpan atau cocok dengan pencarian.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => `
+    <article class="formula-item">
+      <div class="formula-top">
+        <div>
+          <h4 class="formula-title">${escapeHtml(item.title)}</h4>
+          ${item.note ? `<p class="formula-note">${escapeHtml(item.note)}</p>` : ""}
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-copy" onclick="copyFormula('${item.id}', this)">Copy</button>
+          <button type="button" class="btn-del" onclick="deleteFormula('${item.id}')">Hapus</button>
+        </div>
+      </div>
+      <pre class="formula-code">${escapeHtml(item.code)}</pre>
+    </article>
+  `).join("");
+}
+
+loadData();
+selectPlatform("excel");
+</script>
+</body>
+</html>
